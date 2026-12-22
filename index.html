@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#143326" />
+  <title>Christmas Vacation Trivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="lights" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- START -->
+    <section id="screen-start" class="screen active">
+      <header class="title">
+        <p class="lampoon">National Lampoon's</p>
+        <h1>Christmas Vacation<br /><span>Trivia Training</span></h1>
+        <p class="sub">The 1989 holiday classic</p>
+      </header>
+
+      <div class="card">
+        <h2>Difficulty</h2>
+        <div class="chips" id="difficulty-chips"></div>
+        <p class="hint">Pick one or more. All four on = the full mix.</p>
+
+        <h2>How many questions</h2>
+        <div class="chips" id="count-chips"></div>
+
+        <h2>Mode</h2>
+        <div class="chips" id="mode-chips"></div>
+        <p class="hint" id="mode-hint"></p>
+
+        <button class="btn primary" id="start-btn">Start</button>
+        <p class="pool" id="pool-info"></p>
+      </div>
+
+      <div class="card subtle" id="weak-card" hidden>
+        <h2>Your weak spots</h2>
+        <p id="weak-info"></p>
+        <div class="row">
+          <button class="btn" id="weak-btn">Practice weak spots</button>
+          <button class="btn ghost" id="reset-btn">Reset progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="topbar">
+        <button class="btn ghost small" id="quit-btn">Quit</button>
+        <span id="progress"></span>
+        <span id="score"></span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+
+      <div class="card question-card">
+        <span class="badge" id="q-badge"></span>
+        <h2 class="question" id="q-text"></h2>
+        <div class="choices" id="choices"></div>
+
+        <div class="reveal" id="reveal" hidden>
+          <p class="verdict" id="verdict"></p>
+          <p class="answer" id="answer"></p>
+          <p class="fact" id="fact"></p>
+        </div>
+
+        <div class="flash-actions" id="flash-actions" hidden>
+          <button class="btn primary" id="show-btn">Show answer</button>
+        </div>
+        <div class="flash-actions" id="grade-actions" hidden>
+          <button class="btn good" id="knew-btn">I knew it</button>
+          <button class="btn bad" id="missed-btn">Missed it</button>
+        </div>
+
+        <button class="btn primary" id="next-btn" hidden>Next</button>
+      </div>
+      <p class="keys">Keys: 1–4 to answer · Enter for next</p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="screen-results" class="screen">
+      <div class="card">
+        <p class="kicker">Final score</p>
+        <p class="big-score" id="final-score"></p>
+        <p class="rank" id="rank"></p>
+        <div class="breakdown" id="breakdown"></div>
+        <div class="row">
+          <button class="btn primary" id="retry-missed-btn">Retry missed</button>
+          <button class="btn" id="again-btn">New round</button>
+        </div>
+      </div>
+      <div class="card subtle" id="missed-card">
+        <h2>Review what you missed</h2>
+        <ol class="missed" id="missed-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
